@@ -1,5 +1,5 @@
 
-export default function Cart({ cart, setCart, onClose }) {
+export default function Cart({ cart, setCart, onClose, onIncrease, onDecrease }) {
     const handleRemove = (id) => {
         setCart((prev) => prev.filter((item) => item.id !== id));
     };
@@ -20,7 +20,11 @@ export default function Cart({ cart, setCart, onClose }) {
                         <div className="flex-1 ml-3">
                             <h3 className="font-semibold">{item.name}</h3>
                             <p className="text-gray-600 text-sm">{item.price.toLocaleString()} VND</p>
-                            <p className="text-sm text-gray-700">SL: {item.quantity}</p>
+                            <div className="flex gap-2 ">
+                                <p className="text-sm text-gray-700">SL: {item.quantity}</p>
+                                <button onClick={() => onIncrease(item.id)}>➕</button>
+                                <button onClick={() => onDecrease(item.id)}>➖</button>
+                            </div>
                         </div>
                         <button onClick={() => handleRemove(item.id)} className="text-red-500 hover:text-red-700">🗑️</button>
                     </div>

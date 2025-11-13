@@ -34,6 +34,29 @@ export default function ShoesStore() {
         });
     };
 
+    // Tăng số lượng sản phẩm
+    const handleIncrease = (id) => {
+        setCart((prev) =>
+            prev.map((item) =>
+                item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+            )
+        );
+    };
+
+    // Giảm số lượng sản phẩm
+    const handleDecrease = (id) => {
+        setCart((prev) =>
+            prev
+                .map((item) =>
+                    item.id === id
+                        ? { ...item, quantity: Math.max(item.quantity - 1, 0) }
+                        : item
+                )
+                .filter((item) => item.quantity > 0) // xóa nếu quantity = 0
+        );
+    };
+
+
     return (
         <div className="container mx-auto py-6 relative">
             <h1 className="text-3xl font-bold mb-4 text-center">Shoes Store</h1>
@@ -58,7 +81,13 @@ export default function ShoesStore() {
             )}
 
             {isCartOpen && (
-                <Cart cart={cart} setCart={setCart} onClose={() => setIsCartOpen(false)} />
+                <Cart
+                    cart={cart}
+                    setCart={setCart}
+                    onClose={() => setIsCartOpen(false)}
+                    onIncrease={handleIncrease}
+                    onDecrease={handleDecrease}
+                />
             )}
         </div>
     );
